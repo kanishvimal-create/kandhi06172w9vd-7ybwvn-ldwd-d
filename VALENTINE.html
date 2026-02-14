@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhoomi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffb3d1, #ff85c1);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Pages */
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
+
+.active {
+    display: flex;
+}
+
+/* Titles */
+h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff4d88;
+    color: white;
+}
+
+#noBtn {
+    background: black;
+    color: white;
+    position: relative;
+}
+
+.nextBtn {
+    background: #ff4d88;
+    color: white;
+    margin-top: 30px;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 20px;
+    max-width: 800px;
+}
+
+.small-text {
+    font-size: 14px;
+}
+
+/* Polaroid */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.polaroid {
+    background: white;
+    padding: 10px 10px 25px 10px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    width: 150px;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Floating Icons */
+.float {
+    position: fixed;
+    bottom: -20px;
+    font-size: 26px;
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+
+<h1>Bhoomi… Will You Be My Valentine? 💕</h1>
+
+<div class="button-container">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+
+<h1>I already knew you would say Yes. 💋😘🥺</h1>
+
+<div class="message">
+Hard to resist someone this handsome and dangerously hot. 🥵🔥
+</div>
+
+<button id="toPage3" class="nextBtn">
+See how perfect we look together 💞🧿
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+
+<h1>Our Beautiful Memories 🫶🌸</h1>
+
+<div class="gallery">
+<div class="polaroid"><img src="photo1.jpg"></div>
+<div class="polaroid"><img src="photo2.jpg"></div>
+<div class="polaroid"><img src="photo3.jpg"></div>
+<div class="polaroid"><img src="photo4.jpg"></div>
+<div class="polaroid"><img src="photo5.jpg"></div>
+<div class="polaroid"><img src="photo6.jpg"></div>
+<div class="polaroid"><img src="photo7.jpg"></div>
+<div class="polaroid"><img src="photo8.jpg"></div>
+<div class="polaroid"><img src="photo9.jpg"></div>
+<div class="polaroid"><img src="photo10.jpg"></div>
+</div>
+
+<div class="message">
+Bhoomi, every picture tells a story and every story has you in it.<br>
+You make my world softer, brighter, happier and sexier.<br>
+So today and always I choose you Bby. ♾️😘🌸<br><br>
+Love you 💋<br>
+Kanish<br>
+<span class="small-text">(bhoomi ka bacchu)</span>
+</div>
+
+</div>
+
+<script>
+
+let noClickCount = 0;
+let noLocked = false;
+
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const toPage3 = document.getElementById("toPage3");
+
+/* Move No */
+function moveNo() {
+    if(noLocked) return;
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 200);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("click", function() {
+    if(noLocked) return;
+    noClickCount++;
+    moveNo();
+
+    if(noClickCount >= 6) {
+        noLocked = true;
+
+        const message = document.createElement("div");
+        message.className = "message";
+        message.innerHTML = "Stop playing with ‘No’, I know you want to be my Valentine. 😏🫣";
+        page1.appendChild(message);
+
+        noBtn.style.display = "none";
+    }
+});
+
+/* Confetti */
+function launchConfetti() {
+    for(let i=0; i<200; i++){
+        let conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.backgroundColor =
+        ["#ff4d88","#ffffff","#ffd1dc","#ffd700"][Math.floor(Math.random()*4)];
+        document.body.appendChild(conf);
+        setTimeout(()=>conf.remove(),3000);
+    }
+}
+
+/* Yes Button */
+yesBtn.addEventListener("click", function() {
+    launchConfetti();
+    page1.classList.remove("active");
+    page2.classList.add("active");
+});
+
+/* Page 2 → Page 3 */
+toPage3.addEventListener("click", function() {
+    page2.classList.remove("active");
+    page3.classList.add("active");
+});
+
+/* Floating Hearts + Kisses */
+setInterval(()=>{
+    for(let i=0;i<5;i++){
+        let icon = document.createElement("div");
+        icon.className = "float";
+        icon.innerHTML = Math.random() > 0.5 ? "💖" : "😘";
+        icon.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(icon);
+        setTimeout(()=>icon.remove(),7000);
+    }
+},250);
+
+</script>
+
+</body>
+</html>
